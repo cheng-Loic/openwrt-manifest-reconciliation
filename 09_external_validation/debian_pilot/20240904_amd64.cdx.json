@@ -1,0 +1,842 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:232d7b79-c9b4-4b52-87b8-e86f7ef80ede",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-29T10:48:44Z",
+    "lifecycles": [
+      {
+        "phase": "operations"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "name": "distro2sbom",
+          "version": "0.6.0",
+          "type": "application"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "CDXRef-DOCUMENT",
+      "name": "Distro-Debian-bookworm-20240904-amd64"
+    }
+  },
+  "components": [
+    {
+      "type": "operating-system",
+      "bom-ref": "1-debian-bookworm-20240904-amd64",
+      "name": "debian-bookworm-20240904-amd64",
+      "version": "20240904"
+    },
+    {
+      "type": "application",
+      "bom-ref": "2-adduser",
+      "name": "adduser",
+      "version": "3.134",
+      "description": "add and remove users and groups",
+      "purl": "pkg:deb/debian.org/adduser@3.134?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "3-apt",
+      "name": "apt",
+      "version": "2.6.1",
+      "description": "commandline package manager",
+      "purl": "pkg:deb/debian.org/apt@2.6.1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "4-base-files",
+      "name": "base-files",
+      "version": "12.4+deb12u7",
+      "description": "Debian base system miscellaneous files",
+      "purl": "pkg:deb/debian.org/base-files@12.4+deb12u7?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "5-base-passwd",
+      "name": "base-passwd",
+      "version": "3.6.1",
+      "description": "Debian base system master password and group files",
+      "purl": "pkg:deb/debian.org/base-passwd@3.6.1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "6-bash",
+      "name": "bash",
+      "version": "5.2.15-2+b7",
+      "description": "GNU Bourne Again SHell",
+      "purl": "pkg:deb/debian.org/bash@5.2.15-2+b7?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "7-bsdutils",
+      "name": "bsdutils",
+      "version": "1:2.38.1-5+deb12u1",
+      "description": "basic utilities from 4.4BSD-Lite",
+      "purl": "pkg:deb/debian.org/bsdutils@1:2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "8-coreutils",
+      "name": "coreutils",
+      "version": "9.1-1",
+      "description": "GNU core utilities",
+      "purl": "pkg:deb/debian.org/coreutils@9.1-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "9-dash",
+      "name": "dash",
+      "version": "0.5.12-2",
+      "description": "POSIX-compliant shell",
+      "purl": "pkg:deb/debian.org/dash@0.5.12-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "10-debconf",
+      "name": "debconf",
+      "version": "1.5.82",
+      "description": "Debian configuration management system",
+      "purl": "pkg:deb/debian.org/debconf@1.5.82?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "11-debian-archive-keyring",
+      "name": "debian-archive-keyring",
+      "version": "2023.3+deb12u1",
+      "description": "GnuPG archive keys of the Debian archive",
+      "purl": "pkg:deb/debian.org/debian-archive-keyring@2023.3+deb12u1?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "12-debianutils",
+      "name": "debianutils",
+      "version": "5.7-0.5~deb12u1",
+      "description": "Miscellaneous utilities specific to Debian",
+      "purl": "pkg:deb/debian.org/debianutils@5.7-0.5~deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "13-diffutils",
+      "name": "diffutils",
+      "version": "1:3.8-4",
+      "description": "File comparison utilities",
+      "purl": "pkg:deb/debian.org/diffutils@1:3.8-4?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "14-dpkg",
+      "name": "dpkg",
+      "version": "1.21.22",
+      "description": "Debian package management system",
+      "purl": "pkg:deb/debian.org/dpkg@1.21.22?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "15-e2fsprogs",
+      "name": "e2fsprogs",
+      "version": "1.47.0-2",
+      "description": "ext2/ext3/ext4 file system utilities",
+      "purl": "pkg:deb/debian.org/e2fsprogs@1.47.0-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "16-findutils",
+      "name": "findutils",
+      "version": "4.9.0-4",
+      "description": "utilities for finding files--find, xargs",
+      "purl": "pkg:deb/debian.org/findutils@4.9.0-4?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "17-gcc-12-base",
+      "name": "gcc-12-base",
+      "version": "12.2.0-14",
+      "description": "GCC, the GNU Compiler Collection (base package)",
+      "purl": "pkg:deb/debian.org/gcc-12-base@12.2.0-14?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "18-gpgv",
+      "name": "gpgv",
+      "version": "2.2.40-1.1",
+      "description": "GNU privacy guard - signature verification tool",
+      "purl": "pkg:deb/debian.org/gpgv@2.2.40-1.1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "19-grep",
+      "name": "grep",
+      "version": "3.8-5",
+      "description": "GNU grep, egrep and fgrep",
+      "purl": "pkg:deb/debian.org/grep@3.8-5?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "20-gzip",
+      "name": "gzip",
+      "version": "1.12-1",
+      "description": "GNU compression utilities",
+      "purl": "pkg:deb/debian.org/gzip@1.12-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "21-hostname",
+      "name": "hostname",
+      "version": "3.23+nmu1",
+      "description": "utility to set/show the host name or domain name",
+      "purl": "pkg:deb/debian.org/hostname@3.23+nmu1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "22-init-system-helpers",
+      "name": "init-system-helpers",
+      "version": "1.65.2",
+      "description": "helper tools for all init systems",
+      "purl": "pkg:deb/debian.org/init-system-helpers@1.65.2?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "23-libacl1",
+      "name": "libacl1",
+      "version": "2.3.1-3",
+      "description": "access control list - shared library",
+      "purl": "pkg:deb/debian.org/libacl1@2.3.1-3?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "24-libapt-pkg6.0",
+      "name": "libapt-pkg6.0",
+      "version": "2.6.1",
+      "description": "package management runtime library",
+      "purl": "pkg:deb/debian.org/libapt-pkg6.0@2.6.1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "25-libattr1",
+      "name": "libattr1",
+      "version": "1:2.5.1-4",
+      "description": "extended attribute handling - shared library",
+      "purl": "pkg:deb/debian.org/libattr1@1:2.5.1-4?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "26-libaudit-common",
+      "name": "libaudit-common",
+      "version": "1:3.0.9-1",
+      "description": "Dynamic library for security auditing - common files",
+      "purl": "pkg:deb/debian.org/libaudit-common@1:3.0.9-1?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "27-libaudit1",
+      "name": "libaudit1",
+      "version": "1:3.0.9-1",
+      "description": "Dynamic library for security auditing",
+      "purl": "pkg:deb/debian.org/libaudit1@1:3.0.9-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "28-libblkid1",
+      "name": "libblkid1",
+      "version": "2.38.1-5+deb12u1",
+      "description": "block device ID library",
+      "purl": "pkg:deb/debian.org/libblkid1@2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "29-libbz2-1.0",
+      "name": "libbz2-1.0",
+      "version": "1.0.8-5+b1",
+      "description": "high-quality block-sorting file compressor library - runtime",
+      "purl": "pkg:deb/debian.org/libbz2-1.0@1.0.8-5+b1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "30-libc-bin",
+      "name": "libc-bin",
+      "version": "2.36-9+deb12u8",
+      "description": "GNU C Library: Binaries",
+      "purl": "pkg:deb/debian.org/libc-bin@2.36-9+deb12u8?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "31-libc6",
+      "name": "libc6",
+      "version": "2.36-9+deb12u8",
+      "description": "GNU C Library: Shared libraries",
+      "purl": "pkg:deb/debian.org/libc6@2.36-9+deb12u8?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "32-libcap-ng0",
+      "name": "libcap-ng0",
+      "version": "0.8.3-1+b3",
+      "description": "alternate POSIX capabilities library",
+      "purl": "pkg:deb/debian.org/libcap-ng0@0.8.3-1+b3?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "33-libcap2",
+      "name": "libcap2",
+      "version": "1:2.66-4",
+      "description": "POSIX 1003.1e capabilities (library)",
+      "purl": "pkg:deb/debian.org/libcap2@1:2.66-4?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "34-libcom-err2",
+      "name": "libcom-err2",
+      "version": "1.47.0-2",
+      "description": "common error description library",
+      "purl": "pkg:deb/debian.org/libcom-err2@1.47.0-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "35-libcrypt1",
+      "name": "libcrypt1",
+      "version": "1:4.4.33-2",
+      "description": "libcrypt shared library",
+      "purl": "pkg:deb/debian.org/libcrypt1@1:4.4.33-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "36-libdb5.3",
+      "name": "libdb5.3",
+      "version": "5.3.28+dfsg2-1",
+      "description": "Berkeley v5.3 Database Libraries [runtime]",
+      "purl": "pkg:deb/debian.org/libdb5.3@5.3.28+dfsg2-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "37-libdebconfclient0",
+      "name": "libdebconfclient0",
+      "version": "0.270",
+      "description": "Debian Configuration Management System (C-implementation library)",
+      "purl": "pkg:deb/debian.org/libdebconfclient0@0.270?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "38-libext2fs2",
+      "name": "libext2fs2",
+      "version": "1.47.0-2",
+      "description": "ext2/ext3/ext4 file system libraries",
+      "purl": "pkg:deb/debian.org/libext2fs2@1.47.0-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "39-libffi8",
+      "name": "libffi8",
+      "version": "3.4.4-1",
+      "description": "Foreign Function Interface library runtime",
+      "purl": "pkg:deb/debian.org/libffi8@3.4.4-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "40-libgcc-s1",
+      "name": "libgcc-s1",
+      "version": "12.2.0-14",
+      "description": "GCC support library",
+      "purl": "pkg:deb/debian.org/libgcc-s1@12.2.0-14?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "41-libgcrypt20",
+      "name": "libgcrypt20",
+      "version": "1.10.1-3",
+      "description": "LGPL Crypto library - runtime library",
+      "purl": "pkg:deb/debian.org/libgcrypt20@1.10.1-3?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "42-libgmp10",
+      "name": "libgmp10",
+      "version": "2:6.2.1+dfsg1-1.1",
+      "description": "Multiprecision arithmetic library",
+      "purl": "pkg:deb/debian.org/libgmp10@2:6.2.1+dfsg1-1.1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "43-libgnutls30",
+      "name": "libgnutls30",
+      "version": "3.7.9-2+deb12u3",
+      "description": "GNU TLS library - main runtime library",
+      "purl": "pkg:deb/debian.org/libgnutls30@3.7.9-2+deb12u3?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "44-libgpg-error0",
+      "name": "libgpg-error0",
+      "version": "1.46-1",
+      "description": "GnuPG development runtime library",
+      "purl": "pkg:deb/debian.org/libgpg-error0@1.46-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "45-libhogweed6",
+      "name": "libhogweed6",
+      "version": "3.8.1-2",
+      "description": "low level cryptographic library (public-key cryptos)",
+      "purl": "pkg:deb/debian.org/libhogweed6@3.8.1-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "46-libidn2-0",
+      "name": "libidn2-0",
+      "version": "2.3.3-1+b1",
+      "description": "Internationalized domain names (IDNA2008/TR46) library",
+      "purl": "pkg:deb/debian.org/libidn2-0@2.3.3-1+b1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "47-liblz4-1",
+      "name": "liblz4-1",
+      "version": "1.9.4-1",
+      "description": "Fast LZ compression algorithm library - runtime",
+      "purl": "pkg:deb/debian.org/liblz4-1@1.9.4-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "48-liblzma5",
+      "name": "liblzma5",
+      "version": "5.4.1-0.2",
+      "description": "XZ-format compression library",
+      "purl": "pkg:deb/debian.org/liblzma5@5.4.1-0.2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "49-libmd0",
+      "name": "libmd0",
+      "version": "1.0.4-2",
+      "description": "message digest functions from BSD systems - shared library",
+      "purl": "pkg:deb/debian.org/libmd0@1.0.4-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "50-libmount1",
+      "name": "libmount1",
+      "version": "2.38.1-5+deb12u1",
+      "description": "device mounting library",
+      "purl": "pkg:deb/debian.org/libmount1@2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "51-libnettle8",
+      "name": "libnettle8",
+      "version": "3.8.1-2",
+      "description": "low level cryptographic library (symmetric and one-way cryptos)",
+      "purl": "pkg:deb/debian.org/libnettle8@3.8.1-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "52-libp11-kit0",
+      "name": "libp11-kit0",
+      "version": "0.24.1-2",
+      "description": "library for loading and coordinating access to PKCS#11 modules - runtime",
+      "purl": "pkg:deb/debian.org/libp11-kit0@0.24.1-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "53-libpam-modules",
+      "name": "libpam-modules",
+      "version": "1.5.2-6+deb12u1",
+      "description": "Pluggable Authentication Modules for PAM",
+      "purl": "pkg:deb/debian.org/libpam-modules@1.5.2-6+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "54-libpam-modules-bin",
+      "name": "libpam-modules-bin",
+      "version": "1.5.2-6+deb12u1",
+      "description": "Pluggable Authentication Modules for PAM - helper binaries",
+      "purl": "pkg:deb/debian.org/libpam-modules-bin@1.5.2-6+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "55-libpam-runtime",
+      "name": "libpam-runtime",
+      "version": "1.5.2-6+deb12u1",
+      "description": "Runtime support for the PAM library",
+      "purl": "pkg:deb/debian.org/libpam-runtime@1.5.2-6+deb12u1?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "56-libpam0g",
+      "name": "libpam0g",
+      "version": "1.5.2-6+deb12u1",
+      "description": "Pluggable Authentication Modules library",
+      "purl": "pkg:deb/debian.org/libpam0g@1.5.2-6+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "57-libpcre2-8-0",
+      "name": "libpcre2-8-0",
+      "version": "10.42-1",
+      "description": "New Perl Compatible Regular Expression Library- 8 bit runtime files",
+      "purl": "pkg:deb/debian.org/libpcre2-8-0@10.42-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "58-libseccomp2",
+      "name": "libseccomp2",
+      "version": "2.5.4-1+deb12u1",
+      "description": "high level interface to Linux seccomp filter",
+      "purl": "pkg:deb/debian.org/libseccomp2@2.5.4-1+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "59-libselinux1",
+      "name": "libselinux1",
+      "version": "3.4-1+b6",
+      "description": "SELinux runtime shared libraries",
+      "purl": "pkg:deb/debian.org/libselinux1@3.4-1+b6?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "60-libsemanage-common",
+      "name": "libsemanage-common",
+      "version": "3.4-1",
+      "description": "Common files for SELinux policy management libraries",
+      "purl": "pkg:deb/debian.org/libsemanage-common@3.4-1?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "61-libsemanage2",
+      "name": "libsemanage2",
+      "version": "3.4-1+b5",
+      "description": "SELinux policy management library",
+      "purl": "pkg:deb/debian.org/libsemanage2@3.4-1+b5?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "62-libsepol2",
+      "name": "libsepol2",
+      "version": "3.4-2.1",
+      "description": "SELinux library for manipulating binary security policies",
+      "purl": "pkg:deb/debian.org/libsepol2@3.4-2.1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "63-libsmartcols1",
+      "name": "libsmartcols1",
+      "version": "2.38.1-5+deb12u1",
+      "description": "smart column output alignment library",
+      "purl": "pkg:deb/debian.org/libsmartcols1@2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "64-libss2",
+      "name": "libss2",
+      "version": "1.47.0-2",
+      "description": "command-line interface parsing library",
+      "purl": "pkg:deb/debian.org/libss2@1.47.0-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "65-libstdc++6",
+      "name": "libstdc++6",
+      "version": "12.2.0-14",
+      "description": "GNU Standard C++ Library v3",
+      "purl": "pkg:deb/debian.org/libstdc++6@12.2.0-14?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "66-libsystemd0",
+      "name": "libsystemd0",
+      "version": "252.30-1~deb12u2",
+      "description": "systemd utility library",
+      "purl": "pkg:deb/debian.org/libsystemd0@252.30-1~deb12u2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "67-libtasn1-6",
+      "name": "libtasn1-6",
+      "version": "4.19.0-2",
+      "description": "Manage ASN.1 structures (runtime)",
+      "purl": "pkg:deb/debian.org/libtasn1-6@4.19.0-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "68-libtinfo6",
+      "name": "libtinfo6",
+      "version": "6.4-4",
+      "description": "shared low-level terminfo library for terminal handling",
+      "purl": "pkg:deb/debian.org/libtinfo6@6.4-4?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "69-libudev1",
+      "name": "libudev1",
+      "version": "252.30-1~deb12u2",
+      "description": "libudev shared library",
+      "purl": "pkg:deb/debian.org/libudev1@252.30-1~deb12u2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "70-libunistring2",
+      "name": "libunistring2",
+      "version": "1.0-2",
+      "description": "Unicode string library for C",
+      "purl": "pkg:deb/debian.org/libunistring2@1.0-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "71-libuuid1",
+      "name": "libuuid1",
+      "version": "2.38.1-5+deb12u1",
+      "description": "Universally Unique ID library",
+      "purl": "pkg:deb/debian.org/libuuid1@2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "72-libxxhash0",
+      "name": "libxxhash0",
+      "version": "0.8.1-1",
+      "description": "shared library for xxhash",
+      "purl": "pkg:deb/debian.org/libxxhash0@0.8.1-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "73-libzstd1",
+      "name": "libzstd1",
+      "version": "1.5.4+dfsg2-5",
+      "description": "fast lossless compression algorithm",
+      "purl": "pkg:deb/debian.org/libzstd1@1.5.4+dfsg2-5?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "74-login",
+      "name": "login",
+      "version": "1:4.13+dfsg1-1+b1",
+      "description": "system login tools",
+      "purl": "pkg:deb/debian.org/login@1:4.13+dfsg1-1+b1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "75-logsave",
+      "name": "logsave",
+      "version": "1.47.0-2",
+      "description": "save the output of a command in a log file",
+      "purl": "pkg:deb/debian.org/logsave@1.47.0-2?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "76-mawk",
+      "name": "mawk",
+      "version": "1.3.4.20200120-3.1",
+      "description": "Pattern scanning and text processing language",
+      "purl": "pkg:deb/debian.org/mawk@1.3.4.20200120-3.1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "77-mount",
+      "name": "mount",
+      "version": "2.38.1-5+deb12u1",
+      "description": "tools for mounting and manipulating filesystems",
+      "purl": "pkg:deb/debian.org/mount@2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "78-ncurses-base",
+      "name": "ncurses-base",
+      "version": "6.4-4",
+      "description": "basic terminal type definitions",
+      "purl": "pkg:deb/debian.org/ncurses-base@6.4-4?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "79-ncurses-bin",
+      "name": "ncurses-bin",
+      "version": "6.4-4",
+      "description": "terminal-related programs and man pages",
+      "purl": "pkg:deb/debian.org/ncurses-bin@6.4-4?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "80-passwd",
+      "name": "passwd",
+      "version": "1:4.13+dfsg1-1+b1",
+      "description": "change and administer password and group data",
+      "purl": "pkg:deb/debian.org/passwd@1:4.13+dfsg1-1+b1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "81-perl-base",
+      "name": "perl-base",
+      "version": "5.36.0-7+deb12u1",
+      "description": "minimal Perl system",
+      "purl": "pkg:deb/debian.org/perl-base@5.36.0-7+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "82-sed",
+      "name": "sed",
+      "version": "4.9-1",
+      "description": "GNU stream editor for filtering/transforming text",
+      "purl": "pkg:deb/debian.org/sed@4.9-1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "83-sysvinit-utils",
+      "name": "sysvinit-utils",
+      "version": "3.06-4",
+      "description": "System-V-like utilities",
+      "purl": "pkg:deb/debian.org/sysvinit-utils@3.06-4?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "84-tar",
+      "name": "tar",
+      "version": "1.34+dfsg-1.2+deb12u1",
+      "description": "GNU version of the tar archiving utility",
+      "purl": "pkg:deb/debian.org/tar@1.34+dfsg-1.2+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "85-tzdata",
+      "name": "tzdata",
+      "version": "2024a-0+deb12u1",
+      "description": "time zone and daylight-saving time data",
+      "purl": "pkg:deb/debian.org/tzdata@2024a-0+deb12u1?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "86-usr-is-merged",
+      "name": "usr-is-merged",
+      "version": "37~deb12u1",
+      "description": "Transitional package to assert a merged-/usr system",
+      "purl": "pkg:deb/debian.org/usr-is-merged@37~deb12u1?arch=all&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "87-util-linux",
+      "name": "util-linux",
+      "version": "2.38.1-5+deb12u1",
+      "description": "miscellaneous system utilities",
+      "purl": "pkg:deb/debian.org/util-linux@2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "88-util-linux-extra",
+      "name": "util-linux-extra",
+      "version": "2.38.1-5+deb12u1",
+      "description": "interactive login tools",
+      "purl": "pkg:deb/debian.org/util-linux-extra@2.38.1-5+deb12u1?arch=amd64&distro=debian.org"
+    },
+    {
+      "type": "application",
+      "bom-ref": "89-zlib1g",
+      "name": "zlib1g",
+      "version": "1:1.2.13.dfsg-1",
+      "description": "compression library - runtime",
+      "purl": "pkg:deb/debian.org/zlib1g@1:1.2.13.dfsg-1?arch=amd64&distro=debian.org"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "CDXRef-DOCUMENT",
+      "dependsOn": [
+        "1-debian-bookworm-20240904-amd64"
+      ]
+    },
+    {
+      "ref": "1-debian-bookworm-20240904-amd64",
+      "dependsOn": [
+        "2-adduser",
+        "3-apt",
+        "4-base-files",
+        "5-base-passwd",
+        "6-bash",
+        "7-bsdutils",
+        "8-coreutils",
+        "9-dash",
+        "10-debconf",
+        "11-debian-archive-keyring",
+        "12-debianutils",
+        "13-diffutils",
+        "14-dpkg",
+        "15-e2fsprogs",
+        "16-findutils",
+        "17-gcc-12-base",
+        "18-gpgv",
+        "19-grep",
+        "20-gzip",
+        "21-hostname",
+        "22-init-system-helpers",
+        "23-libacl1",
+        "24-libapt-pkg6.0",
+        "25-libattr1",
+        "26-libaudit-common",
+        "27-libaudit1",
+        "28-libblkid1",
+        "29-libbz2-1.0",
+        "30-libc-bin",
+        "31-libc6",
+        "32-libcap-ng0",
+        "33-libcap2",
+        "34-libcom-err2",
+        "35-libcrypt1",
+        "36-libdb5.3",
+        "37-libdebconfclient0",
+        "38-libext2fs2",
+        "39-libffi8",
+        "40-libgcc-s1",
+        "41-libgcrypt20",
+        "42-libgmp10",
+        "43-libgnutls30",
+        "44-libgpg-error0",
+        "45-libhogweed6",
+        "46-libidn2-0",
+        "47-liblz4-1",
+        "48-liblzma5",
+        "49-libmd0",
+        "50-libmount1",
+        "51-libnettle8",
+        "52-libp11-kit0",
+        "53-libpam-modules",
+        "54-libpam-modules-bin",
+        "55-libpam-runtime",
+        "56-libpam0g",
+        "57-libpcre2-8-0",
+        "58-libseccomp2",
+        "59-libselinux1",
+        "60-libsemanage-common",
+        "61-libsemanage2",
+        "62-libsepol2",
+        "63-libsmartcols1",
+        "64-libss2",
+        "65-libstdc++6",
+        "66-libsystemd0",
+        "67-libtasn1-6",
+        "68-libtinfo6",
+        "69-libudev1",
+        "70-libunistring2",
+        "71-libuuid1",
+        "72-libxxhash0",
+        "73-libzstd1",
+        "74-login",
+        "75-logsave",
+        "76-mawk",
+        "77-mount",
+        "78-ncurses-base",
+        "79-ncurses-bin",
+        "80-passwd",
+        "81-perl-base",
+        "82-sed",
+        "83-sysvinit-utils",
+        "84-tar",
+        "85-tzdata",
+        "86-usr-is-merged",
+        "87-util-linux",
+        "88-util-linux-extra",
+        "89-zlib1g"
+      ]
+    }
+  ]
+}

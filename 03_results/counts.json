@@ -1,0 +1,16 @@
+{
+  "scheduled": 144,
+  "paired": 138,
+  "releases": 23,
+  "steps": 20,
+  "target_steps": 120,
+  "packages": 168,
+  "observations": 13434,
+  "manifest_rows": 18144,
+  "bom_rows": 18144,
+  "matched": 15442,
+  "exact": 2897,
+  "projected": 15442,
+  "old_only": 0,
+  "new_only": 0
+}

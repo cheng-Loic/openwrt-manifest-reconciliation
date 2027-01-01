@@ -1,0 +1,24 @@
+﻿第一作者,所引年份,出处或版本,论文简称或题名,去重标识,核对来源,研究内容,证据边界,链接
+Zhan et al.,2024,ICSE,PS³,10.1145/3597503.3639134,本地论文与 arXiv,"已知补丁存在性，62 个案例、3,631 个样本对。",数据标签和本研究的包版本变化不同。,https://doi.org/10.1145/3597503.3639134
+Li et al.,2025,ASE,Lares,10.1109/ase63991.2025.00081,arXiv 与 Crossref,涉及跨体系结构补丁核验。,不能把跨架构核验本身作为首次贡献。,https://doi.org/10.1109/ase63991.2025.00081
+Dong et al.,2026,ACM TOSEM,PLocator,10.1145/3770079,本地预印本与 Crossref,研究补丁存在性，正式版元数据与预印本年份不同。,预印本的适用范围不能自动外推到正式版。,https://doi.org/10.1145/3770079
+Xiao et al.,2026,Pragmatic Cybersecurity,EvoPatch-IoT,10.53941/pc.2026.100019,Crossref 摘要,57 个 BusyBox 版本。补丁状态仅作单案例辅助。,相似研究场景。其检索结果不能换算成本文的命中率。,https://doi.org/10.53941/pc.2026.100019
+Wang et al.,2026,arXiv 预印本,PatchAlign,arxiv:2610.25071,arXiv,研究端到端补丁存在性。,证据边界参照，未做二进制对比实验。,https://arxiv.org/abs/2610.25071
+Pan et al.,2024,ICSE,PPT4J,10.1145/3597503.3639231,arXiv 与 Crossref,Java 字节码补丁测试。,与目标发行清单的观测单位不同。,https://doi.org/10.1145/3597503.3639231
+Song et al.,2022,IEEE IoT Journal,Inter-BIN,10.1109/jiot.2022.3170927,本地论文与 Crossref,跨架构二进制相似性。,不能把相似度视作补丁证据。,https://doi.org/10.1109/jiot.2022.3170927
+Shang et al.,2024,arXiv 版本,IRBinDiff,arxiv:2410.18561,本地论文,中间表示及图对比学习研究。,设备配置不等同于最低显存要求。,https://arxiv.org/abs/2410.18561
+Wang et al.,2022,ISSTA,jTrans,10.1145/3533767.3534367,本地论文,面向二进制相似性检索。,检索结果与本研究文档差异不可直接比较。,https://doi.org/10.1145/3533767.3534367
+Yang et al.,2023,ACM TOSEM,Asteria-Pro,10.1145/3604611,本地论文与 Crossref,引入领域知识开展相似性研究。,不能仅凭加入规则宣称首次创新。,https://doi.org/10.1145/3604611
+Jia et al.,2021,arXiv 版本,1-to-1 or 1-to-n?,arxiv:2112.12928,arXiv,研究编译内联对多种任务的影响。,任务指标须区分。,https://arxiv.org/abs/2112.12928
+Liu et al.,2026,arXiv 预印本,ASSEMBLAGE-DEEPHISTORY,arxiv:2605.21615,本地论文,跨构建与跨版本数据。,不保证有独立的逐补丁真值。,https://arxiv.org/abs/2605.21615
+Düzgün et al.,2024,Expert Systems,Network intrusion detection system by learning jointly from tabular and text-based features,10.1111/exsy.13518,本地样文,多源特征联合学习。,期刊曾发表安全应用，不推断审稿偏好。,https://doi.org/10.1111/exsy.13518
+Jeon et al.,2025,Expert Systems,TMaD,10.1111/exsy.13684,本地样文,分层安全分类。,三层架构不等于三元决策。,https://doi.org/10.1111/exsy.13684
+Geifman and El-Yaniv,2019,ICML,SelectiveNet,arxiv:1901.09192,arXiv 和 PMLR,联合学习分类和拒判。,引用覆盖率与风险概念，本文没有复现神经网络。,https://arxiv.org/abs/1901.09192
+Balliu et al.,2023,IEEE Security & Privacy,Challenges of Producing Software Bill Of Materials for Java,10.1109/msec.2023.3302956,arXiv 摘要与 Crossref,比较六个工具生成 Java SBOM 的准确性。,支持先核对字段语义。,https://doi.org/10.1109/msec.2023.3302956
+Soeiro et al.,2025,MSR,Wild SBOMs: a Large-scale Dataset of Software Bills of Materials from Public Code,10.1109/msr66628.2025.00036,arXiv 摘要与 Crossref,公共仓库中超过 7.8 万份去重 SBOM。,提供广度，本文关心发行内的成对变化。,https://doi.org/10.1109/msr66628.2025.00036
+Gamage et al.,2025,MSR,Software Bills of Materials in Maven Central,10.1109/msr66628.2025.00062,arXiv 摘要与 Crossref,"7,290 个 Maven 软件包发行记录关联 14,071 份 SBOM。",发行与文档关联的先例。,https://doi.org/10.1109/msr66628.2025.00062
+Kishimoto et al.,2025,MSR,A Dataset of Software Bill of Materials for Evaluating SBOM Consumption Tools,10.1109/msr66628.2025.00090,arXiv 摘要与 Crossref,46 份用于测试消费端工具的 SBOM。,支持从消费端的决策任务定义质量。,https://doi.org/10.1109/msr66628.2025.00090
+Wang et al.,2026,ACM TOSEM,A Large Scale Empirical Analysis on the Adherence Gap between Standards and Tools in SBOM,10.1145/3788692,arXiv 摘要与 Crossref,"对六种工具、55,444 份 SBOM 开展两阶段规范一致性研究。",本文没有评价 CycloneDX 标准合规性。,https://doi.org/10.1145/3788692
+Liang et al.,2024,arXiv 版本,Selective Classification Under Distribution Shifts,arxiv:2405.05160,arXiv 摘要,分布变化下的拒判和置信度研究。,本文跨系列检查不构成跨厂商验证。,https://arxiv.org/abs/2405.05160
+O’Donoghue et al.,2025,arXiv 版本,Software Bill of Materials in Software Supply Chain Security A Systematic Literature Review,arxiv:2506.03507,arXiv 摘要,系统梳理 40 项研究。,讨论 SBOM 的适用性及采用障碍。,https://arxiv.org/abs/2506.03507
+Mandl and Knauer,2026,arXiv 版本,The EU Cyber Resilience Act and OEM-Based Smart Devices - Why Top-Level SBOMs Are Not Enough,arxiv:2612.14705,arXiv 摘要,讨论 OEM 产品的证据缺口。,单独的顶层清单无法完成安全合规认定。,https://arxiv.org/abs/2612.14705

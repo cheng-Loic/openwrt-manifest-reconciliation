@@ -1,0 +1,5 @@
+scope,fields,n,keys,mixed_keys,mixed_rows,min_binary_errors
+all,target|package|b0|b1,13434,7942,294,1602,342
+all,target|package|b0|b1|peer_n|peer_changes|peer_families,13434,8237,1,8,1
+test,target|package|b0|b1,4907,3018,152,876,182
+test,target|package|b0|b1|peer_n|peer_changes|peer_families,4907,3170,0,0,0

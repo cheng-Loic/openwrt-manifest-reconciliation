@@ -1,0 +1,96 @@
+{
+  "repository": "docker.io/debian",
+  "tags": {
+    "20240904": {
+      "tag": "bookworm-20240904-slim",
+      "index_digest": null,
+      "index_body_digest": "sha256:a629e796d77a7b2ff82186ed15d01a493801c020eed5ce6adaa2704356f15a1c",
+      "architectures": {
+        "amd64": {
+          "manifest_digest": "sha256:903d3225acecaa272bbdd7273c6c312c2af8b73644058838d23a8c9e6e5c82cf",
+          "config_digest": "sha256:96d8cccd8a539589c2fd0d5a7a4009618d9a72051cf85eb05a5aae4f6ef55044",
+          "image_created": "2024-09-04T22:30:47.772928784Z",
+          "image_architecture": "amd64",
+          "image_os": "linux",
+          "layers": [
+            {
+              "digest": "sha256:a2318d6c47ec9cac5acc500c47c79602bcf953cec711a18bc898911a0984365b",
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "cached": true,
+              "size": 29126484,
+              "sha256": "a2318d6c47ec9cac5acc500c47c79602bcf953cec711a18bc898911a0984365b"
+            }
+          ],
+          "dpkg_status_sha256": "f90587bdc6dbae6d4d7ab10498c5560c085b8e9802779b9c01a14f23a2d44689",
+          "dpkg_status_bytes": 76870,
+          "dpkg_status_path": "oci_cache\\20240904\\amd64\\dpkg-status"
+        },
+        "arm64": {
+          "manifest_digest": "sha256:ace984fea4de21d4ad6d0047c3c6ab7ade9fcd9dee3e44c5fe6349d7dd063d86",
+          "config_digest": "sha256:4d3492ddbe3a7e0be3e4b21881792a4b576b6f3dcba3878d1c05a5daa3cea23b",
+          "image_created": "2024-09-04T21:39:53.228204653Z",
+          "image_architecture": "arm64",
+          "image_os": "linux",
+          "layers": [
+            {
+              "digest": "sha256:92c3b3500be621c72c7ac6432a9d8f731f145f4a1535361ffd3a304e55f7ccda",
+              "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
+              "cached": true,
+              "size": 29156545,
+              "sha256": "92c3b3500be621c72c7ac6432a9d8f731f145f4a1535361ffd3a304e55f7ccda"
+            }
+          ],
+          "dpkg_status_sha256": "9914cd6aa2fcefebd4a409b98d88bf930e378b7919eaaf22d3d5761fab58c330",
+          "dpkg_status_bytes": 76950,
+          "dpkg_status_path": "oci_cache\\20240904\\arm64\\dpkg-status"
+        }
+      }
+    },
+    "20250721": {
+      "tag": "bookworm-20250721-slim",
+      "index_digest": null,
+      "index_body_digest": "sha256:2424c1850714a4d94666ec928e24d86de958646737b1d113f5b2207be44d37d8",
+      "architectures": {
+        "amd64": {
+          "manifest_digest": "sha256:9852c9b122fa2dce95ea33a096292ce649a12a7ff321a6a6f1a40eca4989a9fc",
+          "config_digest": "sha256:8168deeb41a7baeeee1267671c7a18433b337383a5a6425a855281082fecd5ce",
+          "image_created": "2025-07-21T00:00:00Z",
+          "image_architecture": "amd64",
+          "image_os": "linux",
+          "layers": [
+            {
+              "digest": "sha256:59e22667830bf04fb35e15ed9c70023e9d121719bb87f0db7f3159ee7c7e0b8d",
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "cached": true,
+              "size": 28230270,
+              "sha256": "59e22667830bf04fb35e15ed9c70023e9d121719bb87f0db7f3159ee7c7e0b8d"
+            }
+          ],
+          "dpkg_status_sha256": "477941cdb01c2c3d2402f817f0314228cfe49170bf422f518ebcb9ce1fb47912",
+          "dpkg_status_bytes": 76926,
+          "dpkg_status_path": "oci_cache\\20250721\\amd64\\dpkg-status"
+        },
+        "arm64": {
+          "manifest_digest": "sha256:eba101979ce3b5e66f688c62d92581c7fd27a947c39d6e5e8a2f0ec87fd6868f",
+          "config_digest": "sha256:169dafbe0c170d970933100c1b889a223feb14ba6fb53f8eb9942e56482f3322",
+          "image_created": "2025-07-21T00:00:00Z",
+          "image_architecture": "arm64",
+          "image_os": "linux",
+          "layers": [
+            {
+              "digest": "sha256:b3407f3b5b5beb45007b2980ccef71785b08dae5a2dcbdd91272f35c4c5e784f",
+              "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+              "cached": true,
+              "size": 28082000,
+              "sha256": "b3407f3b5b5beb45007b2980ccef71785b08dae5a2dcbdd91272f35c4c5e784f"
+            }
+          ],
+          "dpkg_status_sha256": "3d4d19d6d3447cfa5ff979c1d234e2abd77115c891384d1ce467948bf4f28972",
+          "dpkg_status_bytes": 77006,
+          "dpkg_status_path": "oci_cache\\20250721\\arm64\\dpkg-status"
+        }
+      }
+    }
+  },
+  "tool_note": "Official image OCI layers; package inventory extracted from final merged /var/lib/dpkg/status."
+}

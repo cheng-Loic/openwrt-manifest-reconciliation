@@ -1,0 +1,77 @@
+{
+  "design": "controlled cross-distribution/tool-transfer pilot; CycloneDX generated from the same dpkg inventory, not an independent native SBOM",
+  "snapshots": [
+    {
+      "date": "20240904",
+      "architecture": "amd64",
+      "manifest_digest": "sha256:903d3225acecaa272bbdd7273c6c312c2af8b73644058838d23a8c9e6e5c82cf",
+      "status_sha256": "f90587bdc6dbae6d4d7ab10498c5560c085b8e9802779b9c01a14f23a2d44689",
+      "dpkg_input_sha256": "47e6bbe4451f0a6bb3b6f767a50bf786e0af4ae841ed278f4b2d2d3825a8e11a",
+      "sbom_sha256": "8e1b22ac43101ecea34f95fb2fabdd816bbcaa6282f48923e7d03c0ee9c651f0",
+      "installed_package_count": 88,
+      "sbom_component_count": 89,
+      "name_match_count": 88,
+      "version_exact_match_count": 88,
+      "name_coverage": 1.0,
+      "version_match_rate_on_matched_names": 1.0
+    },
+    {
+      "date": "20240904",
+      "architecture": "arm64",
+      "manifest_digest": "sha256:ace984fea4de21d4ad6d0047c3c6ab7ade9fcd9dee3e44c5fe6349d7dd063d86",
+      "status_sha256": "9914cd6aa2fcefebd4a409b98d88bf930e378b7919eaaf22d3d5761fab58c330",
+      "dpkg_input_sha256": "5db539b61203522af0dc12de5f75cf29e614857cbb1c943fdaad13354b800832",
+      "sbom_sha256": "5f350ac5579ca6228ea00612967043b710e14cdd883ce1ec5f7812df4386f813",
+      "installed_package_count": 88,
+      "sbom_component_count": 89,
+      "name_match_count": 88,
+      "version_exact_match_count": 88,
+      "name_coverage": 1.0,
+      "version_match_rate_on_matched_names": 1.0
+    },
+    {
+      "date": "20250721",
+      "architecture": "amd64",
+      "manifest_digest": "sha256:9852c9b122fa2dce95ea33a096292ce649a12a7ff321a6a6f1a40eca4989a9fc",
+      "status_sha256": "477941cdb01c2c3d2402f817f0314228cfe49170bf422f518ebcb9ce1fb47912",
+      "dpkg_input_sha256": "0f273250f60883ce22d921ca0ecc25d13e2fece606cc6af44a736259b94d8c91",
+      "sbom_sha256": "1697e241c2920a113b4ceedee9b2861d6302113b3495cd2984c84e8937055cf5",
+      "installed_package_count": 88,
+      "sbom_component_count": 89,
+      "name_match_count": 88,
+      "version_exact_match_count": 88,
+      "name_coverage": 1.0,
+      "version_match_rate_on_matched_names": 1.0
+    },
+    {
+      "date": "20250721",
+      "architecture": "arm64",
+      "manifest_digest": "sha256:eba101979ce3b5e66f688c62d92581c7fd27a947c39d6e5e8a2f0ec87fd6868f",
+      "status_sha256": "3d4d19d6d3447cfa5ff979c1d234e2abd77115c891384d1ce467948bf4f28972",
+      "dpkg_input_sha256": "a761e418dc6e25a70df3d4039cd77dbb1d0f11297c2660c2812427eeebcafbed",
+      "sbom_sha256": "7d5fa5b8d282eca2767942c6103eb6bfc1e85f9c24218436990afa4a420fb19c",
+      "installed_package_count": 88,
+      "sbom_component_count": 89,
+      "name_match_count": 88,
+      "version_exact_match_count": 88,
+      "name_coverage": 1.0,
+      "version_match_rate_on_matched_names": 1.0
+    }
+  ],
+  "transitions": {
+    "amd64": {
+      "matched_packages": 88,
+      "inventory_changes": 26,
+      "sbom_signal_mismatches": 0,
+      "exact_signal_agreement": 1.0,
+      "debian_revision_only_changes": 21
+    },
+    "arm64": {
+      "matched_packages": 88,
+      "inventory_changes": 26,
+      "sbom_signal_mismatches": 0,
+      "exact_signal_agreement": 1.0,
+      "debian_revision_only_changes": 21
+    }
+  }
+}

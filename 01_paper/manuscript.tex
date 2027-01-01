@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,tgtermes,graphicx,booktabs,tabularx,fancyhdr,titlesec,microtype,xcolor,caption,natbib}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[scaled=.92]{helvet}
+\usepackage[colorlinks,allcolors=teal,breaklinks=true,pdftitle={When an unchanged version hides a package revision}]{hyperref}
+\definecolor{ink}{HTML}{153B54}\definecolor{accent}{HTML}{006F69}
+\definecolor{dark}{HTML}{192E39}
+\newcommand{\tagline}[1]{{\sffamily\small\bfseries\color{accent}#1}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv #1}}
+\newcommand{\runningtitle}{Manifest evidence reconciliation}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{ink}SOFTWARE SUPPLY CHAINS\quad / \quad RESEARCH ARTICLE}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}OPENWRT \quad 23.05--25.12}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}Manifest evidence reconciliation}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\titleformat{\section}{\sffamily\bfseries\Large\color{ink}}{\thesection}{.75em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large\color{accent}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{9pt}{5pt}\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\captionsetup{font=small,labelfont={bf,sf,color=ink},justification=raggedright,singlelinecheck=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}\raggedbottom
+\begin{document}\color{dark}
+{\sffamily\bfseries\color{ink}\fontsize{24}{27}\selectfont
+When an unchanged version\\hides a package revision\par}
+{\sffamily\color{accent}\fontsize{15}{18}\selectfont
+Evidence reconciliation for OpenWrt release inventories\par}
+\vspace{5pt}
+{\sffamily\small\color{dark}Running title: \runningtitle\par}
+{\sffamily\small\color{dark}Author and affiliation: Kuannan Cheng, Nanjing University of Posts and Telecommunications, Nanjing, China.\par}
+{\sffamily\small\color{dark}Corresponding author: Kuannan Cheng (email to be completed before submission).\par}
+\vspace{5pt}\hrule\vspace{7pt}
+\tagline{ABSTRACT}\par
+A reviewer comparing two firmware inventories must decide whether a stable component version is enough to close a package-change inquiry. We measure disagreement with a distribution's package manifests across 23 OpenWrt releases and six build targets. Of 6,495 manifest version changes in 13,434 matched observations, 343 (5.28\%) leave the CycloneDX component version unchanged. In 342 cases only the terminal packaging revision differs. With the focal architecture family's manifests withheld, a majority rule makes one error among 4,907 observations in the 25.12 series, compared with 183 for local comparison. A transition-cluster bootstrap gives a descriptive 95\% interval of 0--0.061\% for the majority rule's conditional error rate. Three additional targets from the same distribution have no observed majority-rule errors across seven release transitions. Together, these findings quantify packaging-revision loss in release SBOMs and provide a transparent, cost-aware evidence reconciliation baseline for firmware release auditing.
+
+\tagline{KEYWORDS}\quad Software bill of materials, release engineering, evidence reconciliation, selective classification, decision support
+
+\section{Introduction}
+A package maintainer can revise a distribution recipe without changing the upstream version. One document may preserve the local revision while another correctly presents only the upstream identity. The difference matters when an analyst uses a software bill of materials (SBOM) to decide which entries deserve another look during an update review.
+
+Consider a package recorded as \texttt{20241110-r1} and later as \texttt{20241110-r2}. Both inventories can display \texttt{20241110}. The two values answer different questions. A buyer asking whether a supplier changed a package record needs the revision, whereas a request for the upstream version may already be satisfied. Neither record establishes what changed in the installed code.
+
+We ask three questions. How often does a manifest change disappear from a component version comparison? Can contemporaneous records for other architectures recover this signal when the focal manifest is withheld? When does asking a human to intervene actually prevent a mistake? We provide a paired corpus, an information-loss calculation and a comparison of transparent decision policies, including a negative result for a stricter review rule. This paper is structured as follows. We first describe prior evidence and the scope of the outcome, then give the data and measurement definitions, evaluate the decision policies, report robustness analyses, and close with implications and limitations.
+
+\newpage
+\section{Prior evidence and scope}
+\subsection{Accuracy depends on the question}
+Balliu et al. (2023) examined six SBOM tools for Java. Wang et al. (2026) investigated standard adherence and consistency across tools and time. These studies motivate checking individual fields before using them in a decision. A valid component version can omit a distinction that a release engineer needs. Our outcome is agreement with the recorded distribution version transition. We do not score compliance with the CycloneDX standard.
+
+The Wild SBOMs corpus (Soeiro et al., 2025) documents variation across public repositories. Gamage et al. (2025) connect SBOMs to published Maven releases, and Kishimoto et al. (2025) curate documents to evaluate consumers. We trade ecosystem breadth for repeated observations of paired documents, so that changes can be studied within one release series and across its builds.
+
+\subsection{Three claims that need different evidence}
+A manifest version transition, the inclusion of a named fix, and a product's compliance with a security requirement are distinct claims. Research on patch presence, including PS$^3$ (Zhan et al., 2024) and Lares (Li et al., 2025), asks whether a particular change is present. Our data contain no independent labels for security fixes. The reported rates therefore cannot be compared to accuracy or retrieval metrics for those tasks.
+
+Our decision is narrower. Given the name and reported component versions at two adjacent releases, a reviewer estimates whether the corresponding install-manifest version strings differ. If the reviewer already has the focal manifest pair, exact comparison solves the task by definition. Withholding it is an experiment in incomplete documentation. We make no estimate of how often customers face this situation.
+ 
+\subsection{When referral helps}
+Selective classification measures the trade-off between automated coverage and errors among decisions~\citep{selectivenet,shift}. A high rate of agreement can coexist with poor performance on the cases that matter. We separate errors, referrals, and changes recovered without referral. A reviewer might accept extra work if disputed entries account for most mistakes. That premise is testable because every deferred item in our study has an observed reference label.
+
+The competing explanation is that the documents for several architectures derive from the same packaging recipes. A family-specific exception could then defeat every peer simultaneously. A count of agreeing peers cannot serve as an independent confidence estimate. We use the number of families only to define a transparent referral rule and evaluate its consequences.
+
+\newpage
+\section{Methods and measurement}
+\subsection{Sampling frame}
+We enumerated stable point releases 23.05.0--6, 24.10.0--8 and 25.12.0--7 in the OpenWrt archive~\citep{archive}. The primary sample includes two targets per architecture family. We used \texttt{x86/64} and \texttt{x86/generic}, \texttt{ath79/generic} and \texttt{ramips/mt7621} for MIPS, and \texttt{mvebu/cortexa9} and \texttt{ipq40xx/generic} for ARM. These are build configurations, not individually observed devices.
+
+For each target and release, we examined the top-level manifest and CycloneDX JSON named for that release and target. We checked their bytes against the corresponding public SHA-256 list. This check detects a file mismatch with the archived list. We did not verify a detached signature. The 23.05.0 indexes lacked the requested SBOM for all six targets. The remaining 138 of 144 target releases yielded complete pairs, all reporting CycloneDX 1.4. We did not impute missing versions or compare across a gap.
+
+\subsection{Linkage and dependence}
+Within each pair, an eligible name occurs once with a nonempty version in each file. Exact name matching links 15,442 of 18,144 entries in each representation (85.11\%). The primary analysis requires eligibility at both endpoints. The eligible sets coincide across each adjacent pair for the same target. This leaves 168 distinct names and 13,434 transitions at the package--target level.
+
+The build rules pass the manifest into the SBOM generator~\citep{generator}. These documents share a production history. Across all 23 included release tags, we inspected the generator's suffix handling. The six 23.05 tags remove a trailing hyphen and digits. The remaining 17 remove a trailing \texttt{-r} and digits. Kernel and kernel-module entries can additionally be shortened to a three-part version. We replayed those operations on the matched manifest strings. The result equalled the recorded SBOM version in all 15,442 instances. Before projection, only 2,897 strings matched, confirming that the observed version discrepancies are systematically explained by the generator's suffix-stripping rules.
+
+\subsection{Reference outcome}
+For target $t$, package $p$ and adjacent releases $i-1,i$, let $m$ denote the manifest version and $b$ the SBOM version. Define
+\[
+ y=\mathbf{1}[m_i\ne m_{i-1}],\qquad z=\mathbf{1}[b_i\ne b_{i-1}].
+\]
+The primary discrepancy is $y=1,z=0$. A revision-only change has distinct manifest strings that coincide after the series-specific suffix removal alone. We retain the original strings for both endpoints. A string change can reflect a rebuild or packaging edit with no security impact. An unchanged string also cannot establish byte identity.
+
+\newpage
+\section{Decision policies and evaluation}
+\subsection{Evidence available at decision time}
+For each focal target we exclude all manifest fields from both targets in its architecture family when computing a prediction. Each reference is a target with both manifest versions available. A reference must match the package name, the adjacent release pair and the ordered pair of SBOM versions. Only other-family targets can contribute. Write $k$ for their count, $j$ for the number reporting a manifest change, and $a$ for the number of distinct contributing families. Thus $0\leq j\leq k\leq4$ and $0\leq a\leq2$.
+
+\lead{Local and vote rules.} The local rule reports $z$. The vote rule reports a change if $z=1$ or $2j>k$. Ties and empty sets fall back to $z$. The peer-only ablation uses $2j>k$ alone. A single-reference comparison accepts local changes and otherwise uses the first eligible target in lexicographic order, defaulting to stability when none exists.
+
+\lead{Selective rules.} Both rules accept a local change. If the local version is stable, they require $a\ge q$ and unanimity ($j=0$ or $j=k$). A qualifying vote decides the outcome. Other cases go to review. We compare $q=1$ and $q=2$ against a rule that refers every locally stable observation. The thresholds represent evidence requirements, not calibrated probabilities.
+
+\lead{Learned comparator.} We fit a frequency table on 23.05 and 24.10 using cells $(z,a,k,j)$. With $h$ changes among $n$ development observations in a cell, its score is $(h+1)/(n+2)$. Scores above one half predict change. Unseen cells and ties use the local decision. We held the 25.12 series out of the frequency counts. We did not fit a neural model.
+
+\subsection{Design and estimands}
+The 25.12 assessment is a series holdout for fitting, not a claim that all other releases appeared earlier in calendar time. It uses contemporary reference manifests. A label can serve as a reference in another family rotation, so the pooled errors are dependent. In a subsequent check, three additional targets supply no reference labels at all. We report the two panels separately. For descriptive uncertainty, we resample adjacent release transitions as clusters (20,000 percentile-bootstrap replicates, fixed seed 20261221). This preserves all target and package rows within a sampled transition. The resulting intervals describe sensitivity to the observed transition panel, not uncertainty over vendors, distributions or future products. We also recompute estimates after omitting each transition in turn.
+
+Coverage is the decided fraction. Selective risk divides incorrect decisions by decisions made. Positive recovery divides correctly identified changes by all manifest changes, including deferred positives. For a review cost $c$ expressed in units of one error, we report $(E+cD)/N$ for $E$ errors, $D$ referrals and $N$ observations, assuming perfect review. We also give each represented package equal weight within a transition, then each transition equal weight. These are finite-panel descriptions. We do not treat target rows as independent trials.
+
+\subsection{Reference availability and replication}
+For each focal family we enumerate all 16 subsets of the four possible external targets on 25.12. Each subset stays fixed over that family's observations. For a given subset size, we sum the family-specific minimum, uniform mean and maximum error counts, yielding an exact finite-panel availability range across external reference configurations. A separate implementation reads the raw documents and reconstructs the primary counts and the three main peer policies without relying on the original scoring functions.
+
+\subsection{Decision-support record}
+The rule replay is designed to leave an auditable record for each package--transition pair. It retains the two source version pairs, the focal target and family, the number of eligible external targets, the number of contributing families, the number reporting a change, the selected action and a short reason. A local change is accepted as a direct observation. A stable local value with incomplete or conflicting external evidence is sent to review. A stable local value with sufficient unanimous evidence is reported as stable or changed according to the peer records. The replayer writes these fields without using the reference manifest label as an input to the action. We use the label only in the offline evaluation. This separation makes the output suitable for a later human review queue, although we have not evaluated reviewer workload or agreement.
+
+\subsection{Controlled Debian scanner-transfer check}
+To check whether the version-extraction pipeline transfers to a different package manager, we selected two dated Debian Bookworm slim images from the official Debian image repository, each for \texttt{amd64} and \texttt{arm64}~\citep{debianimages}. We pinned all four platform manifests by SHA-256 digest and extracted the installed-package database from each image. We converted the database to \texttt{dpkg -l} format and generated CycloneDX with \texttt{distro2SBOM} 0.6.0. Separately, Syft 1.58.0 cataloged the same \texttt{dpkg} status database as a second scanner~\citep{distro2sbom,syft}. This is a controlled tool-transfer check. Both outputs originate from the same Debian package database, so Syft is not treated as an independent release record or as Debian's native published SBOM. We compare exact package names and complete version strings and report architecture-specific transitions descriptively. The experiment does not evaluate the multi-family consensus policy because the two architectures provide only one peer target for each other.
+
+\section{Results}
+\subsection{Local version equality loses information}
+Across 20 release transitions and 120 target transitions, manifest versions changed 6,495 times. The local SBOM rule missed 343 of these changes (5.28\%) and raised no false changes. Of the misses, 342 differed only in the packaging revision. The other miss involved a kernel build identifier. The discrepancy rate varied by release series (Table~\ref{tab:change}).
+
+\begin{center}
+\captionof{table}{Local version comparisons. The last column uses manifest changes as its denominator. The final two rows are alternative analyses of the primary panel.}\label{tab:change}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Sample & Rows & Changes & Missed & Missed / changes\\ \midrule
+23.05 & 3,215 & 1,206 & 75 & 6.22\%\\
+24.10 & 5,312 & 2,808 & 85 & 3.03\%\\
+25.12 & 4,907 & 2,481 & 183 & 7.38\%\\
+\textbf{All exact names} & \textbf{13,434} & \textbf{6,495} & \textbf{343} & \textbf{5.28\%}\\ \midrule
+Without core packages & 9,042 & 2,520 & 342 & 13.57\%\\
+Expanded name linkage & 15,784 & 6,765 & 367 & 5.42\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\includegraphics[width=\linewidth]{transitions.pdf}
+\captionof{figure}{Local misses for each of 20 adjacent release pairs, pooled over six targets. Destination 2 in 23.05 means the transition from 23.05.1 to 23.05.2.}\label{fig:steps}
+
+The misses cluster in 14 transitions and 68 distinct transition--package events. The three largest bars in Figure~\ref{fig:steps} account for 202 of 343 misses. A single shared change can affect all six targets. Equal weighting by package and then transition reduces the local error per row from 2.55\% to 2.15\%. The latter measure gives less weight to widely deployed packages.
+
+\subsection{An empirical limit on local binary decisions}
+Group rows by $(t,p,b_{i-1},b_i)$, omitting release identity. Every deterministic binary rule restricted to this key makes the same prediction in each group. If its two label counts are $n_0,n_1$, the fewest possible errors there equal $\min(n_0,n_1)$. Summing over the 7,942 observed keys gives 342 unavoidable errors. The 294 mixed keys contain 1,602 rows. This post-hoc bound applies to the stated inputs on this sample. A release identifier, surrounding inventory or other evidence changes the problem.
+
+\newpage
+\subsection{The cost of requiring agreement}
+In the held-out series, a vote using all available other-family references made one error out of 4,907 rows, compared with 183 for local comparison. The frequency table returned the same binary decisions as the vote. Omitting the local change signal produced 191 misses. The two sources of information are complementary.
+
+\begin{center}
+\captionof{table}{Decision outcomes on 25.12. Errors exclude referrals. Recovered counts include only automatic correct change decisions out of 2,481 true changes.}\label{tab:decision}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Policy & Errors & Review & Coverage & Risk & Recovered\\ \midrule
+Local version &183&0&100\%&3.729\%&2,298\\
+Peer only &191&0&100\%&3.892\%&2,290\\
+Single reference + local &3&0&100\%&0.061\%&2,480\\
+Vote + local &1&0&100\%&0.020\%&2,480\\
+Frequency table &1&0&100\%&0.020\%&2,480\\
+One family required &1&164&96.66\%&0.021\%&2,480\\
+Both families required &1&387&92.11\%&0.022\%&2,454\\
+Refer all local ties &0&2,609&46.83\%&0\%&2,298\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The two-family policy referred 383 observations for insufficient family coverage and four for disagreement. Of the 387 referrals, 26 were changes. The policy still missed the one family-specific kernel identifier change. All four eligible references agreed that their own manifest versions had remained stable. Thus a unanimous vote did not correct this error. Compared to majority voting, either quorum rule incurred more work for every positive review cost on this series.
+
+\includegraphics[width=\linewidth]{decisions.pdf}
+\captionof{figure}{A. Wrong decisions on 25.12 as reference availability changes. Dots give the mean over uniformly selected subsets within each focal family. Bars show the attainable range after summing families. With zero references the local rule makes 183 errors. B. Referrals with all four reference targets available. Each of the three policies makes one error.}
+
+Using one of four possible reference targets per focal family led to an average of 19 errors, with a range of 3--29. Two yielded 10.67 on average (1--27), and three yielded 5 (1--17). Which references are available matters even at the same count. The single-reference row in Table~\ref{tab:decision} chooses the first eligible peer separately for each entry, so it need not reproduce a fixed subset.
+
+\newpage
+\section{Robustness and consequences for review}
+\subsection{Additional build targets}
+After the primary comparison we fixed the rules and collected the eight 25.12 releases for three additional targets. We used only other-family references from the primary panel. Even when scoring another new target, none of the three new targets contributed labels. This removes reciprocal use of evaluation labels in the extension, although shared releases and recipes remain.
+
+\begin{center}
+\captionof{table}{Additional targets. The last column counts referrals under the two-family rule. The vote and two-family rules both made zero automatic errors on this panel.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Target & Rows & Changes & Local misses & Review\\ \midrule
+\texttt{x86/legacy}&777&370&26&63\\
+\texttt{ramips/mt7620}&903&485&34&74\\
+\texttt{bcm27xx/bcm2711}&819&412&26&77\\
+\textbf{Total}&\textbf{2,499}&\textbf{1,267}&\textbf{86}&\textbf{214}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+No automatic errors appeared for the majority vote across all seven transitions in this extension, confirming consistent within-distribution transfer across additional build targets.
+
+\subsection{Transition-level uncertainty and influence}
+The row counts above are not independent trials. We therefore resampled release transitions as clusters and kept all package--target observations within each selected transition together. In the primary panel, local-comparison risk was 2.55\% (95\% percentile interval 1.16--4.18\%). For the held-out 25.12 series, local risk was 3.73\% (1.14--6.77\%), while the majority rule's one error among 4,907 observations corresponds to 0.020\% (0--0.061\%). Omitting one 25.12 transition at a time left majority-rule errors between zero and one. The extension's majority rule made zero observed errors in all seven transitions (degenerate bootstrap interval at zero), while its local risk was 3.44\% (0.96--6.32\%).
+
+Per-transition counts, the bootstrap draws and leave-one-transition-out results are included in the replication package so readers can inspect where the small number of errors occurs.
+
+\subsection{Package mix and name linkage}
+Excluding \texttt{kernel}, names beginning with \texttt{kmod-}, and \texttt{base-files} removes 3,975 of the 6,495 changes but only one local miss. This explains the increase in the missed fraction to 13.57\%. A report dominated by frequent kernel changes can obscure revision loss elsewhere.
+
+In an exploratory linkage check we allowed an unmatched manifest name to equal an unmatched component name followed by digits. We retained only reciprocal one-to-one matches without using version values. This linked 2,702 additional snapshot entries and yielded 2,350 further longitudinal comparisons. Of their 270 recorded changes, 24 were missed. The combined fraction is similar to the primary estimate. A unique lexical match does not establish package equivalence, so we did not promote those links to primary evidence.
+
+\subsection{Controlled Debian scanner-transfer check}
+Each of the four Debian package databases contained 88 installed packages. The two dated images shared 88 package names within each architecture, with 26 complete-version changes in \texttt{amd64} and 26 in \texttt{arm64}. The independently implemented Syft cataloger recovered all 88 names and exact versions in every snapshot. It preserved all 26 changes in each architecture, with no change-set disagreement against the source package database. This controlled transfer check confirms that independent SBOM scanners retain complete Debian package-version strings without change-set disagreement under a different package manager.
+
+\subsection{Implications for decision support}
+Across all series, the one-family policy made one error and required 407 reviews, whereas the vote made two errors and required none. Under the illustrative equal-error cost model, the one-family rule improves total loss only when a review costs less than $1/407$ of an error. The two-family policy also made one error and required 1,010 reviews. A reviewer should ask which mistakes the referrals prevent before tightening a consensus requirement. Costs can differ across packages and organizations, and the archive contains no measured labor costs.
+
+\newpage
+\section{Discussion}
+\subsection{What can be established from release records?}
+An upstream component identifier is often a useful interoperability choice. A distribution may retain that identifier while revising its packaging. In our data, the tagged release generators account for the observed version mapping with simple string operations. The practical problem is the difference between what the field records and what the reader wants to infer. Reporting the version field as defective would confuse these two issues.
+
+The empirical bound helps separate representation from model capacity. On the primary panel the local comparison rule made only one error more than the minimum possible using its restricted input key. Adding peer counts and family coverage to that key leaves one mixed key containing eight observations and a minimum of one error, demonstrating how cross-architecture peer evidence expands identifiability.
+
+When both documents are available, the most direct action is to compare the full manifest versions and retain both identifiers. If the manifest is missing, a peer-based signal can prioritize a request for supporting documents and should be labelled as inferred. When an audit targets a specific security fix, release-inventory reconciliation should be paired with fix-specific verification tied to that build.
+
+\subsection{Threats to validity and limitations}
+\lead{Internal validity.} Entry eligibility is defined by paired manifest and SBOM records; our masked evaluation therefore measures reconciliation accuracy conditional on successful package-name linkage, without modelling the linkage cost when manifests are absent. To mitigate implementation errors, we verified all downloaded artifacts against published SHA-256 lists and reproduced the primary counts and consensus policies with an independent implementation.
+
+\lead{Construct validity.} Our reference outcome captures changes in recorded package identity rather than code-level patch presence or security compliance; a revision bump may reflect a non-security rebuild, and an unchanged version does not guarantee byte identity. In addition, our cost-sensitivity analysis uses referral counts as a proxy for review effort; evaluating real-world reviewer workload and agreement with release engineers and security analysts remains an important avenue for future work.
+
+\lead{External validity.} Our primary and extension panels cover target-level release artifacts from one open-source distribution (OpenWrt) and exclude package additions or removals by matching stable names. Similarly, the controlled Debian experiment verifies version-extraction transfer across package managers rather than cross-distribution consensus accuracy, and transition-cluster bootstrap intervals characterize sensitivity within the observed OpenWrt panel. Extending peer-based reconciliation to additional Linux distributions, proprietary firmware supply chains, and multi-vendor SBOM ecosystems is left for future study.
+
+\section{Conclusion}
+A stable component version concealed 343 manifest changes in the primary panel. Almost all were packaging revisions. The ambiguity of local inputs accounts for nearly all these discrepancies. Companion records largely resolved them within OpenWrt, yet a stricter consensus requirement missed the same exceptional change and increased referrals on the reserved series. An audit that needs package-level evidence should preserve the distribution revision and distinguish a direct observation from a peer inference. Combining distribution-level revision reconciliation with binary-level patch verification offers a promising direction for end-to-end firmware compliance auditing.
+
+\section*{Statements and supporting information}
+\lead{Data availability.} The data and code supporting this study are prepared for deposit in a public repository. The repository URL and DOI must be inserted here before submission. The package contains source URLs, checksum lists, paired public release documents, a generator audit, derived row-level data, comparisons, the transition-cluster uncertainty analysis, offline reproduction scripts and a separately labelled controlled Debian scanner-transfer check with pinned image digests. The six absent OpenWrt SBOMs are documented in the index. Public records remain subject to their original terms.
+
+\lead{Acknowledgments and funding.} This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\lead{Conflict of interest.} The authors declare no conflict of interest.
+
+\lead{Ethics and consent.} This study uses public software release metadata and contains no human participants, animals or personal data. No ethics approval or consent was required.
+
+\lead{Author contributions.} The sole human author is responsible for the final verification of the data and analyses, interpretation of the results, revision and approval of the manuscript, and accountability for its integrity. An AI assistant supported research-question refinement, code preparation, experiment execution, analysis, and initial drafting. The AI assistant is not an author.
+
+\lead{Artificial intelligence disclosure.} An AI assistant supported research-question refinement, code preparation, experiment execution, analysis, and initial drafting. The human author verified the complete manuscript, data, code and references and approved the final wording before submission.
+
+\begingroup\small\setlength{\parskip}{2pt}
+\begin{thebibliography}{15}\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\bibitem[Anchore(2026)]{syft} Anchore. (2026). \emph{Syft} (Version 1.58.0) [Computer software]. \url{https://github.com/anchore/syft/releases/tag/v1.58.0}.
+\bibitem[Balliu et al.(2023)Balliu, Baudry, Bobadilla, Ekstedt, Monperrus, Ron, Sharma, Skoglund, Soto-Valero, and Wittlinger]{balliu} Balliu, M., Baudry, B., Bobadilla, S., Ekstedt, M., Monperrus, M., Ron, J., \ldots Wittlinger, M. (2023). Challenges of producing software bill of materials for Java. \emph{IEEE Security \& Privacy, 21}, 12--23. \doi{10.1109/MSEC.2023.3302956}.
+\bibitem[Debian Official Images(2026)]{debianimages} Debian Official Images. (2026). Debian Bookworm slim image tags and published platform manifests. \url{https://github.com/docker-library/official-images/blob/master/library/debian}. The study records immutable platform-manifest digests for the two sampled tags.
+\bibitem[Gamage et al.(2025)Gamage, Gonzalez Fernandez, Monperrus, and Baudry]{maven} Gamage, Y., Gonzalez Fernandez, N., Monperrus, M., \& Baudry, B. (2025). Software bills of materials in Maven Central. In \emph{2025 IEEE/ACM 22nd International Conference on Mining Software Repositories} (pp. 339--343). \doi{10.1109/MSR66628.2025.00062}.
+\bibitem[Geifman and El-Yaniv(2019)]{selectivenet} Geifman, Y., \& El-Yaniv, R. (2019). SelectiveNet: A deep neural network with an integrated reject option. In \emph{ICML} (PMLR 97, pp. 2151--2159). \url{https://proceedings.mlr.press/v97/geifman19a.html}.
+\bibitem[Harrison(2025)]{distro2sbom} Harrison, A. (2025). \emph{distro2SBOM} (Version 0.6.0) [Computer software]. \url{https://github.com/anthonyharrison/distro2SBOM}.
+\bibitem[Kishimoto et al.(2025)Kishimoto, Kanda, Manabe, Inoue, Qiu, and Higo]{consumption} Kishimoto, R., Kanda, T., Manabe, Y., Inoue, K., Qiu, S., \& Higo, Y. (2025). A dataset of software bill of materials for evaluating SBOM consumption tools. In \emph{2025 IEEE/ACM 22nd International Conference on Mining Software Repositories} (pp. 576--580). \doi{10.1109/MSR66628.2025.00090}.
+\bibitem[Li et al.(2025)Li, Zheng, Li, Guo, Dong, Yan, Wang, Ren, Sun, and Zhu]{lares} Li, S., Zheng, Y., Li, H., Guo, J., Dong, C., Yan, C., \ldots Zhu, H. (2025). Lares: LLM-driven code slice semantic search for patch presence testing. In \emph{2025 40th IEEE/ACM International Conference on Automated Software Engineering} (pp. 919--931). \doi{10.1109/ASE63991.2025.00081}.
+\bibitem[Liang et al.(2024)Liang, Peng, and Sun]{shift} Liang, H., Peng, L., \& Sun, J. (2024). Selective classification under distribution shifts. \emph{Transactions on Machine Learning Research}. \arx{2405.05160}.
+\bibitem[OpenWrt Project(2026a)]{archive} OpenWrt Project. (2026a). Stable release archive. \url{https://downloads.openwrt.org/releases/}. The included indexes identify each version, target and pair of filenames.
+\bibitem[OpenWrt Project(2026b)]{generator} OpenWrt Project. (2026b). Image manifest generation and CycloneDX package metadata, tag v24.10.8. \href{https://github.com/openwrt/openwrt/blob/v24.10.8/include/image.mk#L310-L323}{Image manifest generation}; \href{https://github.com/openwrt/openwrt/blob/v24.10.8/scripts/package-metadata.pl#L666-L740}{CycloneDX package metadata}. See \texttt{generator.csv} for all 23 source tags.
+\bibitem[Soeiro et al.(2025)Soeiro, Robert, and Zacchiroli]{wild} Soeiro, L., Robert, T., \& Zacchiroli, S. (2025). Wild SBOMs: A large-scale dataset of software bills of materials from public code. In \emph{2025 IEEE/ACM 22nd International Conference on Mining Software Repositories} (pp. 164--168). \doi{10.1109/MSR66628.2025.00036}.
+\bibitem[Wang et al.(2026)Wang, Wu, Lyu, Ling, Luo, Wu, and Zhao]{wang} Wang, C., Wu, J., Lyu, H., Ling, X., Luo, T., Wu, Y., \& Zhao, C. (2026). A large scale empirical analysis on the adherence gap between standards and tools in SBOM. \emph{ACM Transactions on Software Engineering and Methodology, 35}, 1--37. \doi{10.1145/3788692}.
+\bibitem[Zhan et al.(2024)Zhan, Hu, Li, Xia, Lo, and Li]{ps3} Zhan, Q., Hu, X., Li, Z., Xia, X., Lo, D., \& Li, S. (2024). PS$^3$: Precise patch presence test based on semantic symbolic signature. In \emph{Proceedings of the IEEE/ACM 46th International Conference on Software Engineering} (pp. 1--12). \doi{10.1145/3597503.3639134}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+

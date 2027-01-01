@@ -1,0 +1,54 @@
+{
+  "external_scanner": "Syft 1.58.0",
+  "evidence_scope": "scanner transfer check on official Debian OCI image package databases; not independent Debian SBOM release records",
+  "snapshots": [
+    {
+      "label": "20240904_amd64",
+      "dpkg_packages": 88,
+      "syft_components": 89,
+      "name_overlap": 88,
+      "exact_name_version_matches": 88,
+      "version_mismatches": []
+    },
+    {
+      "label": "20240904_arm64",
+      "dpkg_packages": 88,
+      "syft_components": 89,
+      "name_overlap": 88,
+      "exact_name_version_matches": 88,
+      "version_mismatches": []
+    },
+    {
+      "label": "20250721_amd64",
+      "dpkg_packages": 88,
+      "syft_components": 89,
+      "name_overlap": 88,
+      "exact_name_version_matches": 88,
+      "version_mismatches": []
+    },
+    {
+      "label": "20250721_arm64",
+      "dpkg_packages": 88,
+      "syft_components": 89,
+      "name_overlap": 88,
+      "exact_name_version_matches": 88,
+      "version_mismatches": []
+    }
+  ],
+  "transitions": {
+    "amd64": {
+      "matched_packages": 88,
+      "dpkg_version_changes": 26,
+      "syft_version_changes": 26,
+      "true_changes_preserved": 26,
+      "change_set_symmetric_difference": []
+    },
+    "arm64": {
+      "matched_packages": 88,
+      "dpkg_version_changes": 26,
+      "syft_version_changes": 26,
+      "true_changes_preserved": 26,
+      "change_set_symmetric_difference": []
+    }
+  }
+}

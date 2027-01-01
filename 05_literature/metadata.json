@@ -1,0 +1,105 @@
+[
+  {
+    "paper_id": "10.1109/msec.2023.3302956",
+    "title": "Challenges of Producing Software Bill Of Materials for Java",
+    "authors": [
+      "Musard Balliu",
+      "Benoit Baudry",
+      "Sofia Bobadilla",
+      "Mathias Ekstedt",
+      "Martin Monperrus",
+      "Javier Ron",
+      "Aman Sharma",
+      "Gabriel Skoglund",
+      "César Soto-Valero",
+      "Martin Wittlinger"
+    ],
+    "arxiv": "2303.11102",
+    "verification_status": "Crossref match and arXiv abstract"
+  },
+  {
+    "paper_id": "10.1109/msr66628.2025.00036",
+    "title": "Wild SBOMs: a Large-scale Dataset of Software Bills of Materials from Public Code",
+    "authors": [
+      "Luıs Soeiro",
+      "Thomas Robert",
+      "Stefano Zacchiroli"
+    ],
+    "arxiv": "2503.15021",
+    "verification_status": "Crossref match and arXiv abstract"
+  },
+  {
+    "paper_id": "10.1109/msr66628.2025.00062",
+    "title": "Software Bills of Materials in Maven Central",
+    "authors": [
+      "Yogya Gamage",
+      "Nadia Gonzalez Fernandez",
+      "Martin Monperrus",
+      "Benoit Baudry"
+    ],
+    "arxiv": "2501.13832",
+    "verification_status": "Crossref match and arXiv abstract"
+  },
+  {
+    "paper_id": "10.1109/msr66628.2025.00090",
+    "title": "A Dataset of Software Bill of Materials for Evaluating SBOM Consumption Tools",
+    "authors": [
+      "Rio Kishimoto",
+      "Tetsuya Kanda",
+      "Yuki Manabe",
+      "Katsuro Inoue",
+      "Shi Qiu",
+      "Yoshiki Higo"
+    ],
+    "arxiv": "2504.06880",
+    "verification_status": "Crossref match and arXiv abstract"
+  },
+  {
+    "paper_id": "10.1145/3788692",
+    "title": "A Large Scale Empirical Analysis on the Adherence Gap between Standards and Tools in SBOM",
+    "authors": [
+      "Chengjie Wang",
+      "Jingzheng Wu",
+      "Hao Lyu",
+      "Xiang Ling",
+      "Tianyue Luo",
+      "Yanjun Wu",
+      "Chen Zhao"
+    ],
+    "arxiv": "2601.05622",
+    "verification_status": "Crossref match and arXiv abstract"
+  },
+  {
+    "paper_id": "arxiv:2405.05160",
+    "title": "Selective Classification Under Distribution Shifts",
+    "authors": [
+      "Hengyue Liang",
+      "Le Peng",
+      "Ju Sun"
+    ],
+    "arxiv": "2405.05160",
+    "verification_status": "arXiv version only"
+  },
+  {
+    "paper_id": "arxiv:2506.03507",
+    "title": "Software Bill of Materials in Software Supply Chain Security A Systematic Literature Review",
+    "authors": [
+      "Eric O'Donoghue",
+      "Yvette Hastings",
+      "Ernesto Ortiz",
+      "A. Redempta Manzi Muneza"
+    ],
+    "arxiv": "2506.03507",
+    "verification_status": "arXiv version only"
+  },
+  {
+    "paper_id": "arxiv:2612.14705",
+    "title": "The EU Cyber Resilience Act and OEM-Based Smart Devices - Why Top-Level SBOMs Are Not Enough",
+    "authors": [
+      "Peter Mandl",
+      "Andreas Knauer"
+    ],
+    "arxiv": "2612.14705",
+    "verification_status": "arXiv version only"
+  }
+]

@@ -1,0 +1,121 @@
+panel,clusters,bootstrap_replicates,method,metric,estimate,ci95_low,ci95_high,interval
+primary_all,20,20000,local,n,13434,,,count
+primary_all,20,20000,local,changes,6495,,,count
+primary_all,20,20000,local,error_rate,0.025532231651034687,0.011601796407185628,0.041836055879961566,percentile cluster bootstrap by release transition
+primary_all,20,20000,local,miss_rate,0.05280985373364126,0.02516309412861137,0.08305647840531562,percentile cluster bootstrap by release transition
+primary_all,20,20000,local,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_all,20,20000,local,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_all,20,20000,majority,n,13434,,,count
+primary_all,20,20000,majority,changes,6495,,,count
+primary_all,20,20000,majority,error_rate,0.00014887598630340925,0.0,0.0003720514919264826,percentile cluster bootstrap by release transition
+primary_all,20,20000,majority,miss_rate,0.00030792917628945344,0.0,0.0008192692118630182,percentile cluster bootstrap by release transition
+primary_all,20,20000,majority,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_all,20,20000,majority,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_all,20,20000,one,n,13434,,,count
+primary_all,20,20000,one,changes,6495,,,count
+primary_all,20,20000,one,error_rate,7.676364473785215e-05,0.0,0.00023232401455897158,percentile cluster bootstrap by release transition
+primary_all,20,20000,one,miss_rate,0.00015396458814472672,0.0,0.0005345687811831789,percentile cluster bootstrap by release transition
+primary_all,20,20000,one,review_rate,0.030296263212743785,0.02583998243173999,0.03704253581768243,percentile cluster bootstrap by release transition
+primary_all,20,20000,one,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_all,20,20000,both,n,13434,,,count
+primary_all,20,20000,both,changes,6495,,,count
+primary_all,20,20000,both,error_rate,8.048937540244688e-05,0.0,0.0002461235540241201,percentile cluster bootstrap by release transition
+primary_all,20,20000,both,miss_rate,0.00015396458814472672,0.0,0.0005345687811831789,percentile cluster bootstrap by release transition
+primary_all,20,20000,both,review_rate,0.07518237308322168,0.06279940119760478,0.09234200743494424,percentile cluster bootstrap by release transition
+primary_all,20,20000,both,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,local,n,4907,,,count
+primary_25.12_holdout,7,20000,local,changes,2481,,,count
+primary_25.12_holdout,7,20000,local,error_rate,0.037293662115345426,0.011412268188302425,0.06765844711636437,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,local,miss_rate,0.07376058041112454,0.027417027417027416,0.11823480432972523,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,local,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,local,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,majority,n,4907,,,count
+primary_25.12_holdout,7,20000,majority,changes,2481,,,count
+primary_25.12_holdout,7,20000,majority,error_rate,0.0002037905033625433,0.0,0.0006113715100876299,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,majority,miss_rate,0.00040306328093510683,0.0,0.0016638935108153079,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,majority,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,majority,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,one,n,4907,,,count
+primary_25.12_holdout,7,20000,one,changes,2481,,,count
+primary_25.12_holdout,7,20000,one,error_rate,0.0002108370229812355,0.0,0.0006422607578676942,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,one,miss_rate,0.00040306328093510683,0.0,0.0016638935108153079,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,one,review_rate,0.033421642551457104,0.025473812920317914,0.04809455879356022,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,one,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,both,n,4907,,,count
+primary_25.12_holdout,7,20000,both,changes,2481,,,count
+primary_25.12_holdout,7,20000,both,error_rate,0.00022123893805309734,0.0,0.0006906077348066298,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,both,miss_rate,0.00040306328093510683,0.0,0.0016638935108153079,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,both,review_rate,0.07886692480130426,0.05869166496841247,0.11473405339311188,percentile cluster bootstrap by release transition
+primary_25.12_holdout,7,20000,both,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,local,n,9042,,,count
+primary_noncore,20,20000,local,changes,2520,,,count
+primary_noncore,20,20000,local,error_rate,0.0378234903782349,0.01735500878734622,0.061478933791917455,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,local,miss_rate,0.1357142857142857,0.06837606837606838,0.20531849103277675,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,local,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,local,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,majority,n,9042,,,count
+primary_noncore,20,20000,majority,changes,2520,,,count
+primary_noncore,20,20000,majority,error_rate,0.00011059500110595002,0.0,0.00033692722371967657,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,majority,miss_rate,0.0003968253968253968,0.0,0.0012953367875647669,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,majority,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,majority,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,one,n,9042,,,count
+primary_noncore,20,20000,one,changes,2520,,,count
+primary_noncore,20,20000,one,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,one,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,one,review_rate,0.038708250387082505,0.038168769030013046,0.039131393298059966,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,one,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,both,n,9042,,,count
+primary_noncore,20,20000,both,changes,2520,,,count
+primary_noncore,20,20000,both,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,both,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,both,review_rate,0.09555408095554081,0.091237771161208,0.09977653631284916,percentile cluster bootstrap by release transition
+primary_noncore,20,20000,both,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,local,n,3388,,,count
+primary_25.12_noncore,7,20000,local,changes,1172,,,count
+primary_25.12_noncore,7,20000,local,error_rate,0.05371900826446281,0.015938606847697757,0.09740259740259741,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,local,miss_rate,0.1552901023890785,0.059880239520958084,0.23318385650224216,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,local,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,local,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,majority,n,3388,,,count
+primary_25.12_noncore,7,20000,majority,changes,1172,,,count
+primary_25.12_noncore,7,20000,majority,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,majority,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,majority,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,majority,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,one,n,3388,,,count
+primary_25.12_noncore,7,20000,one,changes,1172,,,count
+primary_25.12_noncore,7,20000,one,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,one,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,one,review_rate,0.03807556080283353,0.03689492325855962,0.03896103896103896,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,one,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,both,n,3388,,,count
+primary_25.12_noncore,7,20000,both,changes,1172,,,count
+primary_25.12_noncore,7,20000,both,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,both,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,both,review_rate,0.089728453364817,0.08471074380165289,0.09386068476977567,percentile cluster bootstrap by release transition
+primary_25.12_noncore,7,20000,both,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,local,n,2499,,,count
+extension_three_new_targets,7,20000,local,changes,1267,,,count
+extension_three_new_targets,7,20000,local,error_rate,0.03441376550620248,0.009603841536614645,0.06322529011604641,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,local,miss_rate,0.06787687450670876,0.023225806451612905,0.1101123595505618,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,local,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,local,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,majority,n,2499,,,count
+extension_three_new_targets,7,20000,majority,changes,1267,,,count
+extension_three_new_targets,7,20000,majority,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,majority,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,majority,review_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,majority,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,one,n,2499,,,count
+extension_three_new_targets,7,20000,one,changes,1267,,,count
+extension_three_new_targets,7,20000,one,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,one,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,one,review_rate,0.041616646658663464,0.03241296518607443,0.058823529411764705,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,one,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,both,n,2499,,,count
+extension_three_new_targets,7,20000,both,changes,1267,,,count
+extension_three_new_targets,7,20000,both,error_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,both,miss_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,both,review_rate,0.08563425370148059,0.06442577030812324,0.12484993997599039,percentile cluster bootstrap by release transition
+extension_three_new_targets,7,20000,both,false_change_rate,0.0,0.0,0.0,percentile cluster bootstrap by release transition
